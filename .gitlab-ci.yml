@@ -1,0 +1,30 @@
+stages:
+- install
+- quality
+- test
+image: python:3.11-slim
+cache:
+paths:
+- .cache/pip
+variables:
+PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+before_script:
+- python --version
+- pip install --upgrade pip
+- pip install -r requirements.txt
+check_install:
+stage: install
+script:
+- python -m app.main
+quality_black:
+stage: quality
+script:
+- black --check .
+quality_flake8:
+stage: quality
+script:
+- flake8 .
+tests_pytest:
+stage: test
+script:
+- pytest -v
