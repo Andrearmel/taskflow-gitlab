@@ -1,8 +1,5 @@
 def creer_tache(titre, statut="A_FAIRE"):
-    return {
-        "titre": titre,
-        "statut": statut
-    }
+    return {"titre": titre, "statut": statut}
 
 
 def ajouter_tache(taches, titre):
@@ -32,5 +29,5 @@ def generer_rapport(taches):
     return {
         "total": len(taches),
         "terminees": compter_taches_terminees(taches),
-        "a_faire": len(taches) - compter_taches_terminees(taches)
+        "a_faire": len(taches) - compter_taches_terminees(taches),
     }
