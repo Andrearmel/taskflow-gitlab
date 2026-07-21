@@ -34,3 +34,9 @@ def generer_rapport(taches):
         "terminees": compter_taches_terminees(taches),
         "a_faire": len(taches) - compter_taches_terminees(taches)
     }
+    
+def afficher_taches(taches):
+ lignes = []
+ for index, tache in enumerate(taches, start=1):
+  lignes.append(f"{index}. {tache['titre']} - {tache['statut']}")
+ return lignes
